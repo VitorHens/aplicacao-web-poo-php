@@ -26,7 +26,7 @@ class Triangulo{
     {
         if ($novoLado01 <= 0) {
             throw new \InvalidArgumentException(
-                'O lado do quadrado não pode ser negativo.'
+                'Cada lado do triângulo deve ser positivo.'
             );
         }
 
@@ -37,7 +37,7 @@ class Triangulo{
     {
          if ($novoLado02 <= 0) {
             throw new \InvalidArgumentException(
-                'O lado do quadrado não pode ser negativo.'
+                'Cada lado do triângulo deve ser positivo.'
             );
         }
         $this->lado02 = $novoLado02;
@@ -47,15 +47,25 @@ class Triangulo{
     {
          if ($novoLado03 <= 0) {
             throw new \InvalidArgumentException(
-                'O lado do quadrado não pode ser negativo.'
+                'Cada lado do triângulo deve ser positivo.'
             );
         }
         $this->lado03 = $novoLado03;
     }
     
 
+    private function validarTriangulo(): void
+    {
+        $lados = [$this->lado01, $this->lado02, $this->lado03];
+        sort($lados, SORT_NUMERIC);
+        if ($lados[0] + $lados[1] <= $lados[2]) {
+            throw new \InvalidArgumentException('Os lados informados não formam um triângulo.');
+        }
+    }
+
     public function calcularArea(): float
     {
+        $this->validarTriangulo();
         $semiPeri = ($this->lado01 + $this->lado02 + $this->lado03) / 2;
         return sqrt($semiPeri * ($semiPeri - $this->lado01) * ($semiPeri - $this->lado02) * ($semiPeri - $this->lado03));
 
@@ -63,6 +73,7 @@ class Triangulo{
     
     public function calcularPerimetro(): float
     {
+        $this->validarTriangulo();
 
         return $this->lado01 + $this->lado02 + $this->lado03;
 
@@ -70,12 +81,13 @@ class Triangulo{
 
     public function calcularTipo(): string
     {
+        $this->validarTriangulo();
 
         if($this->lado01 == $this->lado02 and  $this->lado01 == $this->lado03){
 
             return "Equilátero";
 
-        }elseif($this->lado01 == $this->lado02 or $this->lado01 == $this->lado03 or $this->lado01 == $this->lado03){
+        }elseif($this->lado01 == $this->lado02 or $this->lado01 == $this->lado03 or $this->lado02 == $this->lado03){
 
             return "Isósceles";
 
