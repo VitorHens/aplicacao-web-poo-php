@@ -2,7 +2,7 @@
 
 Projeto web desenvolvido para praticar **Programação Orientada a Objetos em PHP**, reunindo diferentes módulos em uma única aplicação com formulários e processamento no back-end.
 
-## 🚀 Funcionalidades
+## Funcionalidades
 
 - 🧍 Cálculo e classificação de IMC
 - 📦 Controle de estoque de produtos
@@ -10,7 +10,7 @@ Projeto web desenvolvido para praticar **Programação Orientada a Objetos em PH
 - 💰 Cálculo de salário
 - 📐 Classificação, perímetro e área de triângulos
 
-## 🧩 Organização
+## Organização
 
 A lógica é dividida nas classes `Pessoa`, `Produto`, `Nota`, `Funcionario` e `Triangulo`, explorando:
 
@@ -20,7 +20,7 @@ A lógica é dividida nas classes `Pessoa`, `Produto`, `Nota`, `Funcionario` e `
 - validação de dados;
 - integração entre formulários HTML e PHP.
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 - PHP
 - HTML5
@@ -30,7 +30,7 @@ A lógica é dividida nas classes `Pessoa`, `Produto`, `Nota`, `Funcionario` e `
 - Composer
 - Programação Orientada a Objetos
 
-## 📁 Estrutura
+## Estrutura
 
 O código principal está dentro da pasta `Projeto/`:
 
@@ -42,16 +42,23 @@ Projeto/
 └── composer.lock    # Versões das dependências
 ```
 
-## ▶️ Como preparar o projeto
+## Executar localmente
 
-Entre na pasta do projeto e instale as dependências:
+Na raiz do repositório, com PHP e Composer disponíveis, execute:
 
 ```bash
 cd Projeto
 composer install
+php -S localhost:8080 -t public
 ```
 
-Depois execute a aplicação em um servidor PHP/Apache apontando o diretório público para `Projeto/public/`.
+Abra [a página inicial](http://localhost:8080/index.html). Os formulários usam caminhos relativos, sem depender do nome da pasta de instalação.
+
+## Exemplo de uso
+
+Em **Triângulo**, informe os lados `3`, `4` e `5`. A área esperada é 6, o perímetro é 12 e a classificação é escaleno. Com `1`, `2` e `3`, a aplicação informa que os lados não formam um triângulo.
+
+[Formulário](Projeto/public/Triangulo.html) · [Rotas](Projeto/public/index.php) · [Classe Triangulo](Projeto/src/Triangulo.php)
 
 ## 🎯 Objetivo
 

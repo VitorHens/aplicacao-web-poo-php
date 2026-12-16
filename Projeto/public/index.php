@@ -15,7 +15,7 @@ use src\Produto;
 
 $app = \Slim\Factory\AppFactory:: create();
 
-$app->setBasePath('/FelipeGamezSanches/Projeto/public/index.php');
+$app->setBasePath($_SERVER['SCRIPT_NAME']);
 
 $app->post('/imc', function ($request, $response){
 
@@ -52,17 +52,17 @@ $app->post('/imc', function ($request, $response){
   <div class='container-fluid'>
     <ul class='navbar-nav'>
       <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/index.html'>Página Inicial</a>
+        <a class='nav-link active' href='../index.html'>Página Inicial</a>
               <li class='nav-item'>
-        <a class='nav-link ' href='/FelipeGamezSanches/Projeto/public/Pessoa.html'>Pessoa</a>
+        <a class='nav-link ' href='../Pessoa.html'>Pessoa</a>
               <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Produto.html'>Produto</a>
+        <a class='nav-link active' href='../Produto.html'>Produto</a>
               <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Nota.html'>Nota</a>
+        <a class='nav-link active' href='../Nota.html'>Nota</a>
               <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Funcionario.html'>Funcionário</a>
+        <a class='nav-link active' href='../Funcionario.html'>Funcionário</a>
               <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Triangulo.html'>Triângulo</a>
+        <a class='nav-link active' href='../Triangulo.html'>Triângulo</a>
       </li>
     </ul>
   </div>
@@ -177,12 +177,12 @@ $app->post('/Produto', function ($request, $response) {
 <nav class='navbar navbar-expand-sm bg-primary navbar-dark'>
   <div class='container-fluid'>
     <ul class='navbar-nav'>
-      <li class='nav-item'><a class='nav-link' href='/FelipeGamezSanches/Projeto/public/index.html'>Página Inicial</a></li>
-      <li class='nav-item'><a class='nav-link' href='/FelipeGamezSanches/Projeto/public/Pessoa.html'>Pessoa</a></li>
-      <li class='nav-item'><a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Produto.html'>Produto</a></li>
-      <li class='nav-item'><a class='nav-link' href='/FelipeGamezSanches/Projeto/public/Nota.html'>Nota</a></li>
-      <li class='nav-item'><a class='nav-link' href='/FelipeGamezSanches/Projeto/public/Funcionario.html'>Funcionário</a></li>
-      <li class='nav-item'><a class='nav-link' href='/FelipeGamezSanches/Projeto/public/Triangulo.html'>Triângulo</a></li>
+      <li class='nav-item'><a class='nav-link' href='../index.html'>Página Inicial</a></li>
+      <li class='nav-item'><a class='nav-link' href='../Pessoa.html'>Pessoa</a></li>
+      <li class='nav-item'><a class='nav-link active' href='../Produto.html'>Produto</a></li>
+      <li class='nav-item'><a class='nav-link' href='../Nota.html'>Nota</a></li>
+      <li class='nav-item'><a class='nav-link' href='../Funcionario.html'>Funcionário</a></li>
+      <li class='nav-item'><a class='nav-link' href='../Triangulo.html'>Triângulo</a></li>
     </ul>
   </div>
 </nav>
@@ -206,7 +206,7 @@ $app->post('/Produto', function ($request, $response) {
     </tbody>
   </table>
   <div class='text-center mb-5'>
-    <a href='/FelipeGamezSanches/Projeto/public/Produto.html' class='btn btn-primary'>Voltar</a>
+    <a href='../Produto.html' class='btn btn-primary'>Voltar</a>
   </div>
 </div>
 </body>
@@ -251,17 +251,17 @@ $app->post('/Nota', function ($request, $response) {
   <div class='container-fluid'>
     <ul class='navbar-nav'>
       <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/index.html'>Página Inicial</a>
+        <a class='nav-link active' href='../index.html'>Página Inicial</a>
               <li class='nav-item'>
-        <a class='nav-link ' href='/FelipeGamezSanches/Projeto/public/Pessoa.html'>Pessoa</a>
+        <a class='nav-link ' href='../Pessoa.html'>Pessoa</a>
               <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Produto.html'>Produto</a>
+        <a class='nav-link active' href='../Produto.html'>Produto</a>
               <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Nota.html'>Nota</a>
+        <a class='nav-link active' href='../Nota.html'>Nota</a>
               <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Funcionario.html'>Funcionário</a>
+        <a class='nav-link active' href='../Funcionario.html'>Funcionário</a>
               <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Triangulo.html'>Triângulo</a>
+        <a class='nav-link active' href='../Triangulo.html'>Triângulo</a>
       </li>
     </ul>
   </div>
@@ -338,22 +338,22 @@ $app->post('/salario', function ($request, $response){
   <div class='container-fluid'>
     <ul class='navbar-nav'>
       <li class='nav-item'>
-        <a class='nav-link' href='/FelipeGamezSanches/Projeto/public/index.html'>Página Inicial</a>
+        <a class='nav-link' href='../index.html'>Página Inicial</a>
       </li>
       <li class='nav-item'>
-        <a class='nav-link active'  href='/FelipeGamezSanches/Projeto/public/Pessoa.html'>Pessoa</a>
+        <a class='nav-link active'  href='../Pessoa.html'>Pessoa</a>
       </li>
       <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Produto.html'>Produto</a>
+        <a class='nav-link active' href='../Produto.html'>Produto</a>
       </li>
       <li class='nav-item'>
-        <a class='nav-link ' href='/FelipeGamezSanches/Projeto/public/Nota.html'>Nota</a>
+        <a class='nav-link ' href='../Nota.html'>Nota</a>
       </li>
       <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Funcionario.html'>Funcionário</a>
+        <a class='nav-link active' href='../Funcionario.html'>Funcionário</a>
       </li>
       <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Triangulo.html'>Triângulo</a>
+        <a class='nav-link active' href='../Triangulo.html'>Triângulo</a>
       </li>
     </ul>
   </div>
@@ -416,28 +416,24 @@ $app->post('/triangulo', function ($request, $response){
     $lado02 = (float) ($dados['txtLado02'] ?? 0);
     $lado03 = (float) ($dados['txtLado03'] ?? 0);
 
-   $triangulo = new Triangulo();
-   
-   $triangulo->setLado01($lado01);
-   $triangulo->setLado02($lado02);
-   $triangulo->setLado03($lado03);
-
-   $area = $triangulo->calcularArea();
-   if(is_nan($area) == true){
-
-        $area = 'Não existe';
-        $perimetro = 'Não existe';
-        $tipo = 'Não existe';
-
-   }else {
+    try {
+        $triangulo = new Triangulo();
+        $triangulo->setLado01($lado01);
+        $triangulo->setLado02($lado02);
+        $triangulo->setLado03($lado03);
+        $area = $triangulo->calcularArea();
         $perimetro = $triangulo->calcularPerimetro();
         $tipo = $triangulo->calcularTipo();
-   }  
-  
+    } catch (\InvalidArgumentException $erro) {
+        $area = $perimetro = 'Não se aplica';
+        $tipo = htmlspecialchars($erro->getMessage(), ENT_QUOTES, 'UTF-8');
+        $response = $response->withStatus(422);
+    }
+
    $response->getBody()->write("<!DOCTYPE html>
 <html>
 <head>
-<title>Salário Final do Funcionário</title>
+<title>Resultado do triângulo</title>
 <meta charset='utf-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1'>
 <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css' rel='stylesheet'>	
@@ -447,22 +443,22 @@ $app->post('/triangulo', function ($request, $response){
   <div class='container-fluid'>
     <ul class='navbar-nav'>
       <li class='nav-item'>
-        <a class='nav-link' href='/FelipeGamezSanches/Projeto/public/index.html'>Página Inicial</a>
+        <a class='nav-link' href='../index.html'>Página Inicial</a>
       </li>
       <li class='nav-item'>
-        <a class='nav-link active'  href='/FelipeGamezSanches/Projeto/public/Pessoa.html'>Pessoa</a>
+        <a class='nav-link active'  href='../Pessoa.html'>Pessoa</a>
       </li>
       <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Produto.html'>Produto</a>
+        <a class='nav-link active' href='../Produto.html'>Produto</a>
       </li>
       <li class='nav-item'>
-        <a class='nav-link ' href='/FelipeGamezSanches/Projeto/public/Nota.html'>Nota</a>
+        <a class='nav-link ' href='../Nota.html'>Nota</a>
       </li>
       <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Funcionario.html'>Funcionário</a>
+        <a class='nav-link active' href='../Funcionario.html'>Funcionário</a>
       </li>
       <li class='nav-item'>
-        <a class='nav-link active' href='/FelipeGamezSanches/Projeto/public/Triangulo.html'>Triângulo</a>
+        <a class='nav-link active' href='../Triangulo.html'>Triângulo</a>
       </li>
     </ul>
   </div>
