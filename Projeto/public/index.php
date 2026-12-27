@@ -17,6 +17,17 @@ $app = \Slim\Factory\AppFactory:: create();
 
 $app->setBasePath($_SERVER['SCRIPT_NAME']);
 
+// Dados inválidos nos formulários devem produzir uma resposta legível.
+$app->add(function ($request, $handler) use ($app) {
+    try {
+        return $handler->handle($request);
+    } catch (\InvalidArgumentException $erro) {
+        $response = $app->getResponseFactory()->createResponse(422);
+        $response->getBody()->write($erro->getMessage());
+        return $response->withHeader('Content-Type', 'text/plain; charset=utf-8');
+    }
+});
+
 $app->post('/imc', function ($request, $response){
 
     $dados = $request->getParsedBody();
@@ -24,14 +35,20 @@ $app->post('/imc', function ($request, $response){
     $nome = $dados['txtNome'] ?? '';
     $nome = strip_tags($nome);
 
-    $peso = (float)$dados['txtPeso'] ?? 0;
-    $altura = (float)$dados['txtValorAltura'] ?? 0;
-
+    $peso = filter_var($dados['txtPeso'] ?? null, FILTER_VALIDATE_FLOAT);
+    $altura = filter_var($dados['txtValorAltura'] ?? null, FILTER_VALIDATE_FLOAT);
     $pessoa = new pessoa();
-
-    $pessoa->setNome($nome);
-    $pessoa->setPeso($peso);
-    $pessoa->setAltura($altura);
+    try {
+        if ($peso === false || $altura === false || trim($nome) === '' || !is_finite($peso) || !is_finite($altura)) {
+            throw new \InvalidArgumentException();
+        }
+        $pessoa->setNome($nome);
+        $pessoa->setPeso($peso);
+        $pessoa->setAltura($altura);
+    } catch (\InvalidArgumentException $erro) {
+        $response->getBody()->write("Informe um nome, peso e altura válidos. Use valores positivos.");
+        return $response->withHeader('Content-Type', 'text/plain; charset=utf-8')->withStatus(422);
+    }
 
     $imc = $pessoa->calcularIMC();
     $ClassIMC = $pessoa ->classificarIMC();
